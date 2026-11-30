@@ -154,14 +154,20 @@ jobs:
       - name: Verify data files exist
         run: |
           echo "=== Data file check ==="
+          missing=0
           for f in data/movies.parquet data/tags.parquet data/links.csv models/v1_test/model.joblib models/v1_test/meta.joblib; do
             if [ -f "$f" ]; then
               size=$(du -h "$f" | cut -f1)
               echo "  ✓ $f ($size)"
             else
               echo "  ✗ MISSING: $f"
+              missing=1
             fi
           done
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Required data/model files are missing."
+            exit 1
+          fi
 
       - name: Install test + dev dependencies
         run: |
