@@ -27,12 +27,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 # tini for PID-1 signal handling.
 # Also pull in patched base-OS packages: the CI Trivy gate fails on HIGH/CRITICAL
-# findings, and libzstd1 (CVE-2026-124851) is only fixed in the deb13u1 point
-# release, which the pinned python:3.15-slim base image predates.
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# findings (e.g., libzstd1 CVE-2026-124851 and OpenSSL CVE-2026-107494 /
+# CVE-2026-124709 fixed in deb13u1 point releases).
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends \
         tini \
         curl \
-    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
