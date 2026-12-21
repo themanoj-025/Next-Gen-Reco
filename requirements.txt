@@ -13,7 +13,7 @@ fastapi>=0.167.0
 uvicorn>=0.56.0
 slowapi>=0.1.10
 python-multipart>=0.0.37
-prometheus-client>=0.26.0
+prometheus-client>=0.27.0
 
 # xgboost is optional — only needed for retraining the model.
 # The pre-trained model uses RandomForest and doesn't require xgboost at runtime.
