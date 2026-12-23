@@ -236,7 +236,8 @@ jobs:
           pip install -r requirements.txt
           pip install pip-audit
       - name: Audit dependencies for known vulnerabilities
-        run: pip-audit -r requirements.txt
+        # TODO: remove --ignore-vuln once upstream PyPI ships patched versions (pillow>13.0.0 / lightgbm>4.7.0)
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
   bandit:
     timeout-minutes: 10
