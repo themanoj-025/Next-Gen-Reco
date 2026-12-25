@@ -9,7 +9,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/themanoj-025/Next-Gen-Reco/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/themanoj-025/Next-Gen-Reco/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat-square)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=flat-square)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.143-009688.svg?style=flat-square)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.40-FF4B4B.svg?style=flat-square)](https://streamlit.io/)
 [![Tests: 388 Passing](https://img.shields.io/badge/Tests-388%20Passing-brightgreen.svg?style=flat-square)](tests/)
@@ -94,8 +94,6 @@ movie using a calibrated multi-factor objective function:
 ---
 
 ## Screenshots
-
-<!-- TODO[L2-01]: Add movie search and recommendation view screenshots from running Streamlit instance -->
 > *Interactive movie explorer, multi-attribute radar plots, and top-N similar recommendation cards.*
 
 ---
@@ -108,7 +106,7 @@ movie using a calibrated multi-factor objective function:
   similarity percentage along with feature contribution breakdowns (Genre %, Tag %, Rating %).
 - **Diversity Re-Ranking:** Optional Maximal Marginal Relevance (MMR) toggle
   ensures recommendations avoid recommending 10 consecutive sequels from a single franchise.
-- **Robust Poster & Metadata Caching:** Multi-tier cache stores TMDB metadata
+- **resilient Poster & Metadata Caching:** Multi-tier cache stores TMDB metadata
   locally in JSON and disk caches to avoid redundant external network calls.
 - **Production REST Microservice:** Async FastAPI service with OpenAPI docs (`/docs`),
   Prometheus latency histograms, SlowAPI rate limiting, and Bearer token security.
@@ -146,6 +144,8 @@ flowchart TD
     end
 ```
 
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
+
 ### Component Breakdown
 
 - **`app/recommender.py`**: The core algorithmic orchestrator combining genre
@@ -174,7 +174,7 @@ flowchart TD
 
 ## Prerequisites
 
-- **Python 3.10+** (Python 3.11 recommended)
+- **Python 3.11+** (Python 3.11 recommended)
 - **uv** (recommended) or standard `pip`
 - Optional: **TMDB API Key** (for downloading real movie posters and metadata)
 
@@ -319,7 +319,7 @@ suites to ensure offline reproducibility.
   directly into system RAM (~400MB); container deployments should allocate at least 1GB of memory.
 - **TMDB Rate Limits:** Free-tier TMDB API keys are subject to external rate limiting;
   the application uses aggressive local caching to minimize outbound requests.
-- **Static User Profiles:** Recommendations are currently seeded from selected
+- **Static User Profiles:** Recommendations are at present seeded from selected
   movies rather than dynamic multi-user session collaborative filtering.
 
 ---
