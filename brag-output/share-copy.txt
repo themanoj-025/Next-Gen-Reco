@@ -1,0 +1,3 @@
+Next-Gen-Reco (MovieLens AI): Interactive movie explorer, multi-attribute radar plots, and top-N similar recommendation cards.
+
+https://github.com/themanoj-025/Next-Gen-Reco
