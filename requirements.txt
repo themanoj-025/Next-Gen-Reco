@@ -1,15 +1,15 @@
-streamlit>=1.68.0
+streamlit>=1.69.0
 pandas>=3.1.2
 numpy>=2.4.6
 scikit-learn>=1.9.0,<1.10.0
 joblib>=1.6.0
-plotly>=7.2.0
+plotly>=7.3.0
 python-dotenv>=1.2.4
 requests>=2.34.2
 pyarrow>=26.0.1
 
 # API observability
-fastapi>=0.168.3
+fastapi>=0.168.5
 uvicorn>=0.58.0
 slowapi>=0.1.10
 python-multipart>=0.0.37
@@ -20,7 +20,7 @@ prometheus-client>=0.27.0
 # xgboost>=1.7.0
 
 # ── Dev-only (not needed on Streamlit Cloud) ──────────────────────────────────
-httpx2>=2.18.1
+httpx2>=2.18.2
 nbformat>=5.11.1
 pytest>=9.2.0
 pytest-cov>=7.1.0
